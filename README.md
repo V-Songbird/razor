@@ -64,13 +64,15 @@ Most people never change a setting. [Razor settings](docs/knowledge/settings.md)
 
 ## Does it work?
 
-On November 17, 2026, Claude Opus 5.5 and Claude Sonnet 5 each did 13 jobs three times. They ran with and without Razor, through the Agent SDK. Razor passed 77 of 78 sessions, against 72 of 78 without it. It wrote fewer lines on both models.
+In recorded test sessions (Claude Code, November 30, 2026), Opus 5.5 and Sonnet 5.5 ran 260 isolated jobs against no plugin, Chisle, ponytail and caveman. Automatic checks graded whether each answer worked and added no unapproved package.
 
-**One Claude Sonnet 5 session failed with Razor: 38 of 39 passed.** **Against a rival plugin, Chisle, the gaps are small.** The two models disagree.
+Razor led every measure on both models: 52 of 52 passed, fewest lines (8.2 and 7.9) and lowest bill ($0.129 and $0.061). In a separate 48-session safeguard check, Razor passed 16 of 16 runs.
+
+**On Sonnet 5.5, seven small jobs cost slightly more, and the off-topic session reminder stayed silent in non-interactive runs.**
 
 The picture below is from an earlier Claude Opus 5 run, 39 sessions per setup, run date not recorded:
 
-<p align="center"><img src="assets/hero.svg" alt="Each of 27 columns is one Claude Opus 5 session without a plugin. 193 lines above razor's edge never shipped with razor." width="700"></p>
+<p align="center"><img src="assets/hero.svg" alt="Each of 27 columns is one Claude Opus 5 session without a plugin. 193 lines above Razor's edge never shipped with Razor." width="700"></p>
 
 Codex was measured separately. No Antigravity session has been measured yet. Results vary between runs.
 

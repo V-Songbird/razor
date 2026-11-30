@@ -8,7 +8,7 @@ related_files:
 
 # Razor limits
 
-This page lists every current limit of Razor and what it means for you. The README names the four that matter most, under [Good to know](../../README.md#good-to-know).
+This page lists every current limit of Razor and what it means for you. The README names the three that matter most, under [Good to know](../../README.md#good-to-know).
 
 **Razor advises; it does not enforce.** These checks are not a security boundary.
 

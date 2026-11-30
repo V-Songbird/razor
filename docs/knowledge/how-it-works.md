@@ -1,6 +1,6 @@
 ---
 type: knowledge
-summary: "What razor does in a session: the checklist, the five checks, the scope-drift note, what razor touches, how Claude Code, Codex and Antigravity differ, the unused-dependency audit and how to check a Codex install; read before changing a hook or to predict what razor will do."
+summary: "What Razor does in a session: the checklist, the five checks, the scope-drift note, what Razor touches, how Claude Code, Codex and Antigravity differ, the unused-dependency audit and how to check a Codex install; read before changing a hook or to predict what Razor will do."
 related_files:
   - README.md
   - hooks/hooks.json
@@ -81,11 +81,11 @@ Behind the checklist sit five checks. Each speaks at most once, as a message to 
 | --- | --- | --- |
 | Install guard | before a shell command | a command that adds a named package with npm, pnpm, yarn, bun, pip (also `pip3`, `python -m pip` and `uv pip`), pipenv, poetry, uv, cargo, go, composer, gem or dotnet |
 | Import guard | before a file change | an `import`/`require` of a package that is not in your manifest |
-| Manifest guard | before a file change | a direct edit to `package.json`, `requirements.txt` or `pyproject.toml` |
+| Manifest guard | before a file change | a direct edit to `package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `composer.json` or `Gemfile` |
 | New-file check | before a new file | how many new production files this one turn has already created |
 | Build check | at the end of a turn | whether the session grew a lot with almost no deletions, or added many new files |
 
-The first three read your project's own manifests. `optionalDependencies` and `peerDependencies` count, and so do the Python equivalents. A package you already declared is never treated as new.
+The first three read your project's own manifests across JavaScript/TypeScript, Python, Rust, Go, PHP and Ruby. `optionalDependencies` and `peerDependencies` count, and so do the equivalents in the other manifests. A package you already declared is never treated as new.
 
 The install guard also sees installs inside `bash -c`, `sh -c`, `zsh -c`, `pwsh -Command` or `cmd /c`, on later lines of a multi-line command, and behind PowerShell's `&`.
 
@@ -136,7 +136,7 @@ Read-only exploration and planning agents skip the checklist. Writing agents and
 
 ## Antigravity
 
-Antigravity has no session, prompt or subagent event. So the checklist and the drift note go with every model call, 2,336 characters per call.
+Antigravity has no session, prompt or subagent event. So the checklist and the drift note go with every model call, 2,129 characters per call.
 
 An edit that changes several parts of a package manifest in one call is checked as one edit.
 
@@ -156,7 +156,7 @@ Installing or enabling the plugin alone does not mean its hooks run. A plugin li
 
 Review and trust the exact hooks through your client's review flow, then start a new Codex session. The CLI and the desktop app each need their own review if you use both.
 
-The Windows hook command runs the Node.js on `PATH`. When Node.js is not there, it loads fnm's default version first. On other platforms, initialize your version manager before launching Codex so Node is on its `PATH`.
+The Windows hook command runs the Node.js on `PATH`. When Node.js is not there, it checks standard local version-manager directories first. On other platforms, initialize your version manager before launching Codex so Node is on its `PATH`.
 
 In the Codex desktop app, the model's edits and commands arrive as scripts in one `exec` tool. Razor still checks each `apply_patch` inside them. A build note appears as a **Hook feedback** message.
 

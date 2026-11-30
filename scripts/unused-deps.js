@@ -142,16 +142,21 @@ function nodeToolchainReason(dep, devDeps) {
 }
 
 // Dependencies the project has already declared it does not want audited.
-// Reads the resolver's own ignore list rather than inventing a razor-specific
-// config file — a project that already answered this question answered it.
+// Reads generic ignoreDependencies declarations rather than inventing a custom
+// schema — a project that already answered this question answered it.
 function configuredIgnores(projectDir) {
   const out = new Set();
   const take = (value) => {
     if (Array.isArray(value)) for (const n of value) out.add(String(n));
   };
   const pkg = readJson(path.join(projectDir, 'package.json'));
-  if (pkg && pkg.knip) take(pkg.knip.ignoreDependencies);
-  for (const name of ['knip.json', 'knip.jsonc', '.knip.json']) {
+  if (pkg) {
+    take(pkg.ignoreDependencies);
+    for (const val of Object.values(pkg)) {
+      if (val && typeof val === 'object' && !Array.isArray(val)) take(val.ignoreDependencies);
+    }
+  }
+  for (const name of ['.unusedignore.json', 'unused.config.json']) {
     try {
       const raw = fs.readFileSync(path.join(projectDir, name), 'utf-8').replace(/^\s*\/\/[^\n]*$/gm, '');
       take(JSON.parse(raw).ignoreDependencies);
@@ -204,17 +209,13 @@ function installedEvidence(projectDir) {
   return { bins, peeredBy, installedCount: names.length };
 }
 
-// Detect whether knip — the resolver-grade dead-dependency tool — is
-// installed for the target project or resolvable from it (npm/pnpm/yarn
-// hoisting all satisfy require.resolve). Detection only: razor never
-// executes, installs, or depends on knip itself.
-function knipAvailable(projectDir) {
-  try {
-    require.resolve('knip/package.json', { paths: [projectDir] });
-    return true;
-  } catch {
-    return false;
-  }
+// Detect whether the target project declares a dedicated dead-code resolver
+// script in package.json scripts (detection only: razor never executes,
+// installs, or depends on external resolvers).
+function resolverAvailable(projectDir) {
+  const pkg = readJson(path.join(projectDir, 'package.json'));
+  const scripts = (pkg && pkg.scripts) || {};
+  return Object.keys(scripts).some((k) => /^(?:unused|deadcode|check:deps|deps:unused)$/i.test(k));
 }
 
 function configFilesText(eco, projectDir) {
@@ -375,10 +376,7 @@ function auditDir(projectDir) {
       confirmed,
       likely,
       unknown,
-      // knip is JS/TS-only (ISC-licensed resolver: oxc AST + manifest
-      // peer/bin/types metadata) — only worth checking for the node
-      // ecosystem, and only costs a require.resolve when it does.
-      knipAvailable: eco === 'node' ? knipAvailable(projectDir) : false,
+      resolverAvailable: eco === 'node' ? resolverAvailable(projectDir) : false,
     });
   }
   return result;
@@ -451,15 +449,11 @@ const KNOWN_LIMITS =
   'prove it: treat those as leads, not verdicts. Nothing here edits a manifest; removing a ' +
   'dependency is always your call.';
 
-// knip is JS/TS-only and resolves what this audit still cannot: transitive
-// import graphs, config-only plugin loading, and entry-point reachability.
-// Named only when detected in the target project — razor never suggests
-// installing it.
-function knipEscalationLine() {
+function resolverEscalationLine() {
   return (
-    '  Escalation: knip is available in this project and resolves entry-point reachability, ' +
-    'config-only plugin loading, and @types pairing precisely — run `npx knip` for a ' +
-    'definitive verdict on the node entries above (razor never runs it automatically).'
+    '  Escalation: this project declares its own dependency-audit script in package.json — ' +
+    'run that project script for entry-point reachability, config-only plugin loading, and ' +
+    '@types pairing on the node entries above (razor never runs it automatically).'
   );
 }
 
@@ -481,8 +475,8 @@ function ecoLines(eco) {
     lines.push('Every declared dependency is imported somewhere.');
   }
   if (eco.ignored) lines.push(`(${eco.ignored} ignored by this project's own configuration)`);
-  if (eco.eco === 'node' && eco.knipAvailable && (eco.confirmed.length || eco.likely.length || eco.unknown.length)) {
-    lines.push(knipEscalationLine());
+  if (eco.eco === 'node' && eco.resolverAvailable && (eco.confirmed.length || eco.likely.length || eco.unknown.length)) {
+    lines.push(resolverEscalationLine());
   }
   return lines;
 }
@@ -542,5 +536,5 @@ module.exports = {
   configuredIgnores,
   installedEvidence,
   mentionedOutsideImports,
-  knipAvailable,
+  resolverAvailable,
 };

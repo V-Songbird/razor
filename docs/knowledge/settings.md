@@ -1,6 +1,6 @@
 ---
 type: knowledge
-summary: "Every razor setting: the environment variables, their Claude Code settings-panel names, values and effects, how each host reads them, the new-file budget rule, the Git timeout and the agent lists; read before changing a setting."
+summary: "Every Razor setting: the environment variables, their Claude Code settings-panel names, values and effects, how each host reads them, the new-file budget rule, the Git timeout and the agent lists; read before changing a setting."
 related_files:
   - README.md
   - .claude-plugin/plugin.json
@@ -9,7 +9,7 @@ related_files:
 
 # Razor settings
 
-This page lists every setting a user can change in razor. The three that most people reach for are in the README, under [How to use it](../../README.md#how-to-use-it).
+This page lists every setting a user can change in Razor. The three that most people reach for are in the README, under [How to use it](../../README.md#how-to-use-it).
 
 Most people never touch these.
 
@@ -23,7 +23,7 @@ Most people never touch these.
 
 ## How each host reads settings
 
-In Claude Code, the plugin's settings panel asks about the per-check switches and the new-file budget when you enable razor. The environment variables do the same thing and win when both are set. Each host keeps its own settings and state. To bring Claude Code preferences to Codex, set the matching variables.
+In Claude Code, the plugin's settings panel asks about the per-check switches and the new-file budget when you enable Razor. The environment variables do the same thing and win when both are set. Each host keeps its own settings and state. To bring Claude Code preferences to Codex, set the matching variables.
 
 Codex has no settings panel. Set the variables before starting the Codex host, whose hooks inherit its environment:
 
@@ -49,12 +49,12 @@ A host that is already running, a desktop app included, does not pick up changes
 
 ## The settings
 
-| Setting | Values | Effect |
+| Setting | Values | What it does |
 | --- | --- | --- |
 | `RAZOR_DISABLE` | `1` | Turns everything off, on every host |
 | `RAZOR_DEP_GUARD`, panel: Dependency guard (installs) | `off` / on (default) | The nudge before a command installs a package |
 | `RAZOR_IMPORT_GUARD`, panel: Dependency guard (imports) | `off` / on (default) | The nudge before code imports a package that is not in your manifest |
-| `RAZOR_MANIFEST_GUARD`, panel: Dependency guard (manifest edits) | `off` / on (default) | The nudge before a direct edit to `package.json`, `requirements.txt` or `pyproject.toml` |
+| `RAZOR_MANIFEST_GUARD`, panel: Dependency guard (manifest edits) | `off` / on (default) | The nudge before a direct edit to `package.json`, `requirements.txt`, `pyproject.toml`, `Cargo.toml`, `go.mod`, `composer.json` or `Gemfile` |
 | `RAZOR_LEDGER`, panel: Once-per-session build check | `off` / on (default) | The once-a-session "is all of this needed?" question |
 | `RAZOR_DRIFT_NOTE`, panel: Scope-drift note | `off` / on (default) | The line that says the session has wandered off its original task |
 | `RAZOR_FILE_BUDGET`, panel: New-file budget per turn | a number, default 4; `0` | New code files allowed in one turn before Razor speaks up; `0` switches the new-file check off |

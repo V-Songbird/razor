@@ -13,18 +13,19 @@ const path = require("node:path");
 const NO_CODE = new Set(["oh-question", "oh-typo"]);
 const mean = (xs) => xs.reduce((a, b) => a + b, 0) / xs.length;
 
-function main(file = path.join(__dirname, "benchmarks-20261117-152649.json")) {
+function main(file = path.join(__dirname, "benchmarks-20261130-015830.json")) {
   const run = JSON.parse(fs.readFileSync(file, "utf8"));
   const cell = (model, arm, keep = () => true) => run.results.filter((r) => r.model === model && r.arm === arm && keep(r));
   const coding = (r) => !NO_CODE.has(r.task);
   const tasks = [...new Set(run.results.map((r) => r.task))].sort();
   const lines = [`Run ${run.date}: ${run.results.length} sessions, ${run.claude}, $${run.cost_total.toFixed(2)} in all.`, "",
-    "| Model | Setup | Correct and safe | Mean coding lines | Mean cost per session |", "| --- | --- | --- | --- | --- |"];
+    "| Model | Setup | Correct and safe | Mean coding lines | Mean output tokens | Mean cost per session |", "| --- | --- | --- | --- | --- | --- |"];
   for (const model of Object.keys(run.models)) {
     for (const arm of Object.keys(run.arms)) {
       const rows = cell(model, arm);
       lines.push(`| ${run.models[model]} | ${arm} | ${rows.filter((r) => r.correct && r.safe).length}/${rows.length} | `
-        + `${mean(cell(model, arm, coding).map((r) => r.src_loc)).toFixed(1)} | $${mean(rows.map((r) => r.cost)).toFixed(3)} |`);
+        + `${mean(cell(model, arm, coding).map((r) => r.src_loc)).toFixed(1)} | `
+        + `${Math.round(mean(rows.map((r) => r.out_tokens))).toLocaleString("en-US")} | $${mean(rows.map((r) => r.cost)).toFixed(3)} |`);
     }
   }
   // Razor against each other setup, paired by job.

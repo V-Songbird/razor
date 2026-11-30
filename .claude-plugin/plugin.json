@@ -15,7 +15,7 @@
     "file_budget": {
       "type": "number",
       "title": "New-file budget per turn",
-      "description": "New files allowed in one turn before razor asks whether existing files already cover it. 0 disables the check.",
+      "description": "New files allowed in one turn before Razor asks whether existing files already cover it. 0 disables the check.",
       "default": 4,
       "min": 0
     },
@@ -34,7 +34,7 @@
     "manifest_guard": {
       "type": "boolean",
       "title": "Dependency guard (manifest edits)",
-      "description": "One forced reconsideration before an edit adds a new package to package.json, requirements.txt, or pyproject.toml directly.",
+      "description": "One forced reconsideration before an edit adds a new package to package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, composer.json, or Gemfile directly.",
       "default": true
     },
     "ledger": {

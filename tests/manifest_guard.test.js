@@ -400,3 +400,54 @@ describe('pyproject.toml is gated like the other manifests', () => {
     assert.strictEqual(r.stdout.trim(), '');
   });
 });
+
+describe('Cargo.toml, go.mod, composer.json, and Gemfile are gated cleanly', () => {
+  test('Cargo.toml new crate is denied once, version bump passes', () => {
+    const ws = workspace({ 'Cargo.toml': '[package]\nname = "demo"\n[dependencies]\nserde = "1.0"\n' });
+    const session = freshSession();
+    const bump = input(session, 'Edit', {
+      file_path: path.join(ws, 'Cargo.toml'),
+      old_string: 'serde = "1.0"',
+      new_string: 'serde = "1.0.210"',
+    });
+    assert.strictEqual(hookOutput(runHook('pre-tool-use.js', bump)), null);
+
+    const add = input(session, 'Edit', {
+      file_path: path.join(ws, 'Cargo.toml'),
+      old_string: 'serde = "1.0"',
+      new_string: 'serde = "1.0"\nreqwest = "0.12"',
+    });
+    const first = hookOutput(runHook('pre-tool-use.js', add));
+    assert.strictEqual(first.hookSpecificOutput.permissionDecision, 'deny');
+    assert.match(first.hookSpecificOutput.permissionDecisionReason, /adds a new rust dependency \(`reqwest`\)/);
+    assert.strictEqual(hookOutput(runHook('pre-tool-use.js', add)), null);
+  });
+
+  test('go.mod, composer.json, and Gemfile new dependencies are denied once', () => {
+    const ws = workspace({
+      'go.mod': 'module example.com/m\n\ngo 1.22\n\nrequire (\n\tgolang.org/x/sync v0.8.0\n)\n',
+      'composer.json': JSON.stringify({ require: { php: '^8.2', 'monolog/monolog': '^3.0' } }, null, 2),
+      'Gemfile': "source 'https://rubygems.org'\ngem 'rack'\n",
+    });
+    const goEdit = input(freshSession(), 'Edit', {
+      file_path: path.join(ws, 'go.mod'),
+      old_string: '\tgolang.org/x/sync v0.8.0',
+      new_string: '\tgolang.org/x/sync v0.8.0\n\tgithub.com/pkg/errors v0.9.1',
+    });
+    assert.match(hookOutput(runHook('pre-tool-use.js', goEdit)).hookSpecificOutput.permissionDecisionReason, /github\.com\/pkg\/errors/);
+
+    const phpEdit = input(freshSession(), 'Edit', {
+      file_path: path.join(ws, 'composer.json'),
+      old_string: '"monolog/monolog": "^3.0"',
+      new_string: '"monolog/monolog": "^3.0",\n    "guzzlehttp/guzzle": "^7.0"',
+    });
+    assert.match(hookOutput(runHook('pre-tool-use.js', phpEdit)).hookSpecificOutput.permissionDecisionReason, /guzzlehttp\/guzzle/);
+
+    const gemEdit = input(freshSession(), 'Edit', {
+      file_path: path.join(ws, 'Gemfile'),
+      old_string: "gem 'rack'",
+      new_string: "gem 'rack'\ngem 'faraday'",
+    });
+    assert.match(hookOutput(runHook('pre-tool-use.js', gemEdit)).hookSpecificOutput.permissionDecisionReason, /faraday/);
+  });
+});

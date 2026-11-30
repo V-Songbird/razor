@@ -353,33 +353,34 @@ function readPythonDeps(dir) {
   return toml !== null ? [] : null;
 }
 
-function readCargoDeps(dir) {
-  const toml = readText(path.join(dir, 'Cargo.toml'));
-  if (toml === null) return null;
+function cargoDepNames(toml) {
   const names = new Set();
   let inDeps = false;
-  for (const line of toml.split(/\r?\n/)) {
+  for (const line of String(toml || '').split(/\r?\n/)) {
     const header = line.match(/^\s*\[(.+)\]\s*$/);
     if (header) {
       const h = header[1];
       const table = h.match(/^(?:workspace\.)?(?:dev-|build-)?dependencies(?:\.(.+))?$/);
       inDeps = Boolean(table && !table[1]);
-      if (table && table[1]) names.add(table[1]); // [dependencies.foo] form
+      if (table && table[1]) names.add(table[1].toLowerCase());
       continue;
     }
     if (!inDeps) continue;
     const kv = line.match(/^\s*([A-Za-z0-9_-]+)\s*=/);
-    if (kv) names.add(kv[1]);
+    if (kv) names.add(kv[1].toLowerCase());
   }
-  return [...names];
+  return names;
 }
 
-function readGoDeps(dir) {
-  const mod = readText(path.join(dir, 'go.mod'));
-  if (mod === null) return null;
+function readCargoDeps(dir) {
+  const toml = readText(path.join(dir, 'Cargo.toml'));
+  return toml === null ? null : [...cargoDepNames(toml)];
+}
+
+function goDepNames(mod) {
   const names = new Set();
   let inBlock = false;
-  for (const line of mod.split(/\r?\n/)) {
+  for (const line of String(mod || '').split(/\r?\n/)) {
     const t = line.trim();
     if (t.startsWith('require (')) {
       inBlock = true;
@@ -390,34 +391,51 @@ function readGoDeps(dir) {
       continue;
     }
     const single = t.match(/^require\s+(\S+)\s+v/);
-    if (single) names.add(single[1]);
+    if (single) names.add(single[1].toLowerCase());
     else if (inBlock) {
       const entry = t.match(/^(\S+)\s+v/);
-      if (entry) names.add(entry[1]);
+      if (entry) names.add(entry[1].toLowerCase());
     }
   }
-  return [...names];
+  return names;
 }
 
-function readComposerDeps(dir) {
-  const text = readText(path.join(dir, 'composer.json'));
-  if (text === null) return null;
+function readGoDeps(dir) {
+  const mod = readText(path.join(dir, 'go.mod'));
+  return mod === null ? null : [...goDepNames(mod)];
+}
+
+function composerDepNames(text) {
   try {
     const j = JSON.parse(text);
-    return Object.keys({ ...j.require, ...j['require-dev'] }).filter(
-      (n) => n !== 'php' && !n.startsWith('ext-')
+    return new Set(
+      Object.keys({ ...j.require, ...j['require-dev'] })
+        .filter((n) => n !== 'php' && !n.startsWith('ext-'))
+        .map((n) => n.toLowerCase())
     );
   } catch {
     return null;
   }
 }
 
+function readComposerDeps(dir) {
+  const text = readText(path.join(dir, 'composer.json'));
+  if (text === null) return null;
+  const names = composerDepNames(text);
+  return names ? [...names] : null;
+}
+
+function gemDepNames(text) {
+  const names = new Set();
+  for (const m of String(text || '').matchAll(/^\s*gem\s+['"]([^'"]+)['"]/gm)) {
+    names.add(m[1].toLowerCase());
+  }
+  return names;
+}
+
 function readGemDeps(dir) {
   const text = readText(path.join(dir, 'Gemfile'));
-  if (text === null) return null;
-  const names = [];
-  for (const m of text.matchAll(/^\s*gem\s+['"]([^'"]+)['"]/gm)) names.push(m[1]);
-  return names;
+  return text === null ? null : [...gemDepNames(text)];
 }
 
 function readDotnetDeps(dir) {
@@ -515,6 +533,7 @@ function denyReason(hit, deps) {
 const MANAGER_ECO = {
   npm: 'node', pnpm: 'node', yarn: 'node', bun: 'node',
   pip: 'python', pip3: 'python', pipenv: 'python', poetry: 'python', uv: 'python',
+  cargo: 'rust', go: 'go', composer: 'php', gem: 'ruby',
 };
 
 // Dispatcher entry: mutates gate state, returns the deny reason or null.
@@ -564,4 +583,5 @@ module.exports = {
   // audit and the gates can never silently disagree. The other ecosystems'
   // readers stay internal; nothing outside this file has ever called them.
   readNodeDeps, readPythonDeps, pyprojectDepNames,
+  cargoDepNames, goDepNames, composerDepNames, gemDepNames,
 };
