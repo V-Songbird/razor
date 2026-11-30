@@ -10,7 +10,7 @@ const { spawnSync } = require('child_process');
 require('./helpers');
 const {
   auditProject,
-  knipAvailable,
+  resolverAvailable,
   formatReport,
   workspaceDirs,
   configuredIgnores,
@@ -143,7 +143,7 @@ describe('unused-deps: node ecosystem bucketing', () => {
 describe('unused-deps: configured ignores', () => {
   test("the project's own ignore list drops a dep from every bucket", () => {
     const dir = makeNodeWorkspace();
-    write(dir, 'knip.json', { ignoreDependencies: ['lodash'] });
+    write(dir, '.unusedignore.json', { ignoreDependencies: ['lodash'] });
     assert.deepStrictEqual([...configuredIgnores(dir)], ['lodash']);
     const eco = node(auditProject(dir));
     assert.deepStrictEqual(names(eco.likely), []);
@@ -153,7 +153,7 @@ describe('unused-deps: configured ignores', () => {
   test('the ignore list is also read from package.json', () => {
     const dir = makeNodeWorkspace();
     const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf-8'));
-    pkg.knip = { ignoreDependencies: ['lodash'] };
+    pkg.ignoreDependencies = ['lodash'];
     write(dir, 'package.json', pkg);
     assert.deepStrictEqual([...configuredIgnores(dir)], ['lodash']);
   });
@@ -313,38 +313,38 @@ describe('unused-deps: CLI', () => {
   });
 });
 
-function installFakeKnip(dir) {
-  installPackage(dir, 'knip', {});
+function addProjectAuditScript(dir) {
+  const pkgPath = path.join(dir, 'package.json');
+  const pkg = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
+  pkg.scripts = { ...(pkg.scripts || {}), 'check:deps': 'node tools/check-deps.js' };
+  write(dir, 'package.json', pkg);
 }
 
-describe('unused-deps: knip detection', () => {
-  test('knipAvailable is false when knip is not installed in the target project', () => {
-    assert.strictEqual(knipAvailable(makeNodeWorkspace()), false);
+describe('unused-deps: project resolver script detection', () => {
+  test('resolverAvailable is false when no dependency-audit script is declared', () => {
+    assert.strictEqual(resolverAvailable(makeNodeWorkspace()), false);
   });
 
-  test('knipAvailable is true when knip is resolvable from the target project node_modules', () => {
+  test('resolverAvailable is true when package.json declares a dependency-audit script', () => {
     const dir = makeNodeWorkspace();
-    installFakeKnip(dir);
-    assert.strictEqual(knipAvailable(dir), true);
+    addProjectAuditScript(dir);
+    assert.strictEqual(resolverAvailable(dir), true);
   });
 
-  test('report escalates to knip by name only when it is detected, never suggesting installation', () => {
+  test('report escalates to the project script only when declared, never suggesting installing tools', () => {
     const dir = makeNodeWorkspace();
-    const withoutKnip = formatReport(dir, auditProject(dir));
-    assert.doesNotMatch(withoutKnip, /knip/i);
+    const withoutScript = formatReport(dir, auditProject(dir));
+    assert.doesNotMatch(withoutScript, /Escalation:/);
 
-    installFakeKnip(dir);
-    const withKnip = formatReport(dir, auditProject(dir));
-    assert.match(withKnip, /knip is available in this project/);
-    assert.match(withKnip, /npx knip/);
-    // Never tells the user to add knip as a dependency — only to run it.
-    assert.doesNotMatch(withKnip, /install knip/i);
-    assert.doesNotMatch(withKnip, /npm install knip|add knip/i);
+    addProjectAuditScript(dir);
+    const withScript = formatReport(dir, auditProject(dir));
+    assert.match(withScript, /declares its own dependency-audit script in package\.json/);
+    assert.doesNotMatch(withScript, /npm install|yarn add|pnpm add/i);
   });
 
-  test('python ecosystem never gets a knip escalation (JS\\/TS-only tool)', () => {
+  test('python ecosystem never gets a node script escalation', () => {
     const dir = makePythonWorkspace();
-    assert.doesNotMatch(formatReport(dir, auditProject(dir)), /knip/i);
+    assert.doesNotMatch(formatReport(dir, auditProject(dir)), /Escalation:/);
   });
 });
 

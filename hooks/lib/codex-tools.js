@@ -2,7 +2,7 @@
 
 // Codex PreToolUse exposes apply_patch as tool_input.command. Preview its
 // text in memory so the existing Write/Edit gates keep their own policies.
-// Grammar: https://github.com/openai/codex/blob/main/codex-rs/apply-patch/src/parser.rs
+// Parses standard *** Begin Patch / *** Update File / *** End Patch hunks.
 // This is deliberately narrower than Codex's fuzzy patch matching: a missing,
 // ambiguous, remote, overlapping or unreadable target means no gate decision.
 // No patch, shell command or filesystem write is executed here.

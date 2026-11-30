@@ -1,7 +1,7 @@
 {
   "name": "razor",
   "version": "1.9.12",
-  "description": "Reuse-first checks for Claude Code: reconsider dependencies, file growth and unnecessary code before adding more.",
+  "description": "Stop over-building before it lands: dependency, import and manifest guards across 6 ecosystems, per-turn file budgets, build checks and unused-package audits for Claude Code.",
   "license": "MIT",
   "author": {
     "name": "Victor Villegas",
@@ -15,7 +15,7 @@
     "file_budget": {
       "type": "number",
       "title": "New-file budget per turn",
-      "description": "New files allowed in one turn before razor asks whether existing files already cover it. 0 disables the check.",
+      "description": "New files allowed in one turn before Razor asks whether existing files already cover it. 0 disables the check.",
       "default": 4,
       "min": 0
     },
@@ -34,7 +34,7 @@
     "manifest_guard": {
       "type": "boolean",
       "title": "Dependency guard (manifest edits)",
-      "description": "One forced reconsideration before an edit adds a new package to package.json, requirements.txt, or pyproject.toml directly.",
+      "description": "One forced reconsideration before an edit adds a new package to package.json, requirements.txt, pyproject.toml, Cargo.toml, go.mod, composer.json, or Gemfile directly.",
       "default": true
     },
     "ledger": {

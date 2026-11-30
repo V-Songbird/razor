@@ -1,6 +1,6 @@
 {
   "name": "razor",
-  "description": "Reuse-first checks for Codex: reconsider dependencies, file growth and unnecessary code before adding more.",
+  "description": "Stop over-building before it lands: dependency, import and manifest guards across 6 ecosystems, per-turn file budgets, build checks and unused-package audits for Codex.",
   "license": "MIT",
   "author": {
     "name": "Victor Villegas",
@@ -22,7 +22,7 @@
   "skills": "./skills/",
   "hooks": "./hooks/codex-hooks.json",
   "interface": {
-    "displayName": "razor",
+    "displayName": "Razor",
     "shortDescription": "Check what you have before adding more",
     "longDescription": "Check existing code, dependencies and file growth before adding more. Ask for an unused-dependency report when you want to inspect what the project already carries.",
     "developerName": "Victor Villegas",

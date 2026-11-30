@@ -26,7 +26,10 @@
 const fs = require('fs');
 const path = require('path');
 const { settingOff } = require('./razor-lib');
-const { installedDeps, evidenceReason, ledgerName, pyprojectDepNames } = require('./dep-guard');
+const {
+  installedDeps, evidenceReason, ledgerName, pyprojectDepNames,
+  cargoDepNames, goDepNames, composerDepNames, gemDepNames,
+} = require('./dep-guard');
 
 // null = unparseable (caller stays silent), Set otherwise.
 // The same four sections readNodeDeps counts, and for the same reason: if the
@@ -66,6 +69,10 @@ const GUARDED = {
   // requirements.txt, which left the manifest-edit path ungated for it —
   // the exact path this gate exists to cover.
   'pyproject.toml': { eco: 'python', manager: 'pip', extract: pyprojectDepNames },
+  'cargo.toml': { eco: 'rust', manager: 'cargo', extract: cargoDepNames },
+  'go.mod': { eco: 'go', manager: 'go', extract: goDepNames },
+  'composer.json': { eco: 'php', manager: 'composer', extract: composerDepNames },
+  'gemfile': { eco: 'ruby', manager: 'gem', extract: gemDepNames },
 };
 
 function denyReason(tool, names, eco, manifestName, deps) {
