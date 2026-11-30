@@ -1,6 +1,6 @@
 {
   "name": "razor",
-  "version": "1.9.12",
+  "version": "1.10.0",
   "description": "Stop over-building before it lands: dependency, import and manifest guards across 6 ecosystems, per-turn file budgets, build checks and unused-package audits for Antigravity.",
   "author": {
     "name": "Victor Villegas",
