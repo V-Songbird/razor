@@ -18,11 +18,11 @@
 
 ## What does it do?
 
-Razor is an add-on for Claude Code, the AI assistant that writes code for you. It keeps a small change small.
+Razor is an add-on for Claude Code, the AI assistant that writes code for you. It stops over-building before extra packages and files land in your project.
 
-You ask for a small feature. The assistant adds a package and helper files. You get more code to look after.
+Prompt checklists ask the assistant to stay minimal, then let uninstalled packages slip in anyway. Razor pairs a seven-rung reuse ladder with pre-write guards across `JS/TS`, `Python`, `Rust`, `Go`, `PHP` and `Ruby`.
 
-With Razor, the assistant first asks whether the language or your project already has what it needs. Then it writes only what is missing.
+Before an install, undeclared import, manifest edit or file burst lands, Razor checks what your language and project already provide.
 
 <p align="center"><img src="assets/mascot.svg" alt="Ember considers additions, learns the Razor checklist and gets to work." width="700"></p>
 
@@ -31,6 +31,13 @@ With Razor, the assistant first asks whether the language or your project alread
 **You ask:** implement `parseQuery` in `query.js`.
 
 **You get:** 4 lines built on `Object.fromEntries` and `URLSearchParams`, against 18 without Razor. One recorded Claude Code session each, on Claude Opus 5, run date not recorded.
+
+<details>
+<summary>Watch the recorded session on Claude Opus 5</summary>
+
+<p align="center"><img src="assets/demo.svg" alt="Recorded parseQuery session on Claude Opus 5. 18 lines without Razor versus 4 lines with Razor." width="700"></p>
+
+</details>
 
 ## Install
 
@@ -66,13 +73,11 @@ Most people never change a setting. [Razor settings](docs/knowledge/settings.md)
 
 In recorded test sessions (Claude Code, November 30, 2026), Opus 5.5 and Sonnet 5.5 ran 260 isolated jobs against no plugin, Chisle, ponytail and caveman. Automatic checks graded whether each answer worked and added no unapproved package.
 
-Razor led every measure on both models: 52 of 52 passed, fewest lines (8.2 and 7.9) and lowest bill ($0.129 and $0.061). In a separate 48-session safeguard check, Razor passed 16 of 16 runs.
+Razor led every measure on both models: 52 of 52 passed, including 12 of 12 uninstalled-library traps where rivals failed on Sonnet 5.5. It wrote the fewest lines (8.2 and 7.9), cost the least ($0.129 and $0.061), and passed 16 of 16 safeguards.
 
-**On Sonnet 5.5, seven small jobs cost slightly more, and the off-topic session reminder stayed silent in non-interactive runs.**
+**On Sonnet 5.5, seven small jobs cost slightly more, and the off-topic reminder stayed silent in non-interactive runs.**
 
-The picture below is from an earlier Claude Opus 5 run, 39 sessions per setup, run date not recorded:
-
-<p align="center"><img src="assets/hero.svg" alt="Each of 27 columns is one Claude Opus 5 session without a plugin. 193 lines above Razor's edge never shipped with Razor." width="700"></p>
+<p align="center"><img src="assets/hero.svg" alt="260 Claude Code sessions on Opus 5.5 and Sonnet 5.5. Razor led safety (52 of 52), coding lines (8.2 and 7.9) and session bill ($0.129 and $0.061)." width="700"></p>
 
 Codex was measured separately. No Antigravity session has been measured yet. Results vary between runs.
 

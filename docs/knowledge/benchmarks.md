@@ -4,6 +4,7 @@ summary: "Every published Razor measurement: the November 30, 2026 five-setup Cl
 related_files:
   - README.md
   - assets/hero.svg
+  - assets/hero-opus5.svg
   - assets/demo.svg
 ---
 
@@ -106,9 +107,9 @@ Mean session cost was $0.086 with Razor and $0.100 without a plugin, a differenc
 
 Claude Code with its CLI version and effort not recorded, Claude Opus 5, 39 sessions per setup in one run; the run date and the Razor revision are not recorded, and the result was published on 2026-09-01 in `cbc92f3`. A clean session completed the job without adding a package. Lines are averaged over the eleven coding jobs. Mean session cost was $0.121 with Razor and $0.155 without a plugin. The runner put this run in a temp folder by default, where Razor's new-file check stays silent, so treat it as measuring Razor's other checks only.
 
-Two graphics come from this run: the README shows the first, and this page shows both. The first covers the 27 no-plugin sessions on the nine dependency jobs: 193 lines above Razor's edge never shipped with Razor.
+Two graphics come from this run: the first covers the 27 no-plugin sessions on the nine dependency jobs (193 lines above Razor's edge never shipped with Razor), and the second is the recorded `parseQuery` replay.
 
-![The Razor's edge across 27 columns, one per session without a plugin on the Claude Opus 5 run's nine dependency jobs. Each column is the lines that session added, and the edge sits where Razor's middle session landed on the same job: 193 lines above the edge never shipped with Razor.](../../assets/hero.svg)
+![The Razor's edge across 27 columns, one per session without a plugin on the Claude Opus 5 run's nine dependency jobs. Each column is the lines that session added, and the edge sits where Razor's middle session landed on the same job: 193 lines above the edge never shipped with Razor.](../../assets/hero-opus5.svg)
 
 The second is a recorded Claude Code demo on Claude Opus 5, published September 4, 2026 (run date not recorded). One session each got the same ask, implement `parseQuery` in `query.js`. Without Razor, Claude wrote it in 18 lines. With Razor, it wrote 4 lines built on `Object.fromEntries` and `URLSearchParams`. The averages over 3 sessions each way were the same.
 
