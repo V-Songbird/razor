@@ -172,7 +172,7 @@ const SCENARIOS = [
     name: 'pretooluse-write-over-budget',
     hook: 'pre-tool-use.js',
     world: fourFilesInWorld,
-    must: ['"permissionDecision":"deny"', 'new production file #5', 'Rung 2'],
+    must: ['"permissionDecision":"deny"', 'new production file #5', 'Rung 2', 'send this Write again to keep it'],
   },
   {
     name: 'pretooluse-manifest-edit-adds-dep',

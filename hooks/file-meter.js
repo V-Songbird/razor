@@ -122,14 +122,26 @@ function isGitIgnored(filePath) {
   return git(['check-ignore', '-q', '--', path.relative(dir, file)], dir) !== null;
 }
 
-// "Already in this codebase?" is rung 2, and whether the directory exists is
-// the cheapest honest evidence of it.
-function placement(filePath) {
+// The highest folder above the file that is not on disk yet, or null.
+function missingRoot(filePath) {
+  let missing = null;
+  for (let dir = path.dirname(path.resolve(filePath)); !fs.existsSync(dir) && dir !== path.dirname(dir); dir = path.dirname(dir)) {
+    missing = dir;
+  }
+  return missing && norm(missing);
+}
+
+// "Already in this codebase?" is rung 2, and a directory that predates the turn
+// is the cheapest honest evidence of it. `made` holds the folders an earlier
+// check this turn found missing; one that exists now was created since.
+function placement(filePath, made) {
   const dir = path.dirname(filePath);
   const label = path.basename(dir) || dir;
-  return fs.existsSync(dir)
-    ? `It lands in an existing ${label}/. `
-    : `It also creates a new directory, ${label}/. `;
+  if (!fs.existsSync(dir)) return `It also creates a new directory, ${label}/. `;
+  const target = norm(dir);
+  return made.some((root) => target === root || target.startsWith(root + '/'))
+    ? `It lands in ${label}/, a directory this turn created. `
+    : `It lands in an existing ${label}/. `;
 }
 
 function otherKinds(kinds) {
@@ -153,17 +165,20 @@ function check(data, state) {
   if ((RAW_CEILING || kind === 'production') && isGitIgnored(filePath)) return null;
   const { next, deny } = stepTurn(state.turn, turnKey(data), BUDGET, kind, RAW_CEILING);
   state.turn = next;
+  const made = next.newDirs || [];
+  const missing = missingRoot(filePath);
+  if (missing) next.newDirs = [...made, missing];
 
   if (!deny) return null;
   const noun = RAW_CEILING ? 'new file' : 'new production file';
   return (
     `razor: ${noun} #${next.count} this turn (budget ${BUDGET}). ` +
-    placement(filePath) +
+    placement(filePath, made) +
     otherKinds(next.kinds) +
     'Rung 2 — does an existing file or module already cover this, and does this shape match what was asked for? ' +
     PROVENANCE +
-    'It speaks once per turn: if every new file is genuinely needed, ' +
-    "this file and any other new one this turn go to the host's normal permissions."
+    'It speaks once per turn: if this file is needed, send this Write again to keep it. ' +
+    "That retry and any other new file this turn go to the host's normal permissions."
   );
 }
 

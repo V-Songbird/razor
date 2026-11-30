@@ -2,8 +2,10 @@
 
 const { test, describe } = require('node:test');
 const assert = require('node:assert');
+const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const { spawnSync } = require('child_process');
 const { runHook, hookOutput, freshSession, writeTranscript } = require('./helpers');
 const { stepTurn, classify, isExemptPath } = require('../hooks/file-meter');
 
@@ -170,6 +172,43 @@ describe('integration: per-turn budget', () => {
     assert.match(reason, /does this shape match what was asked for\?/);
   });
 
+  // The hook never writes, so each case makes the folder itself: before the
+  // first check, or after it, as the host does when it runs that first Write.
+  const fiveInto = (fifthRel, { before = [], afterFirst = [] }) => {
+    const dir = fs.mkdtempSync(path.join(REPO, 'contract-ws-folder-'));
+    try {
+      spawnSync('git', ['init', '-q'], { cwd: dir });
+      const mkdirs = (rels) => rels.forEach((r) => fs.mkdirSync(path.join(dir, r), { recursive: true }));
+      const session = freshSession();
+      const t = writeTranscript('turn-uuid-folder');
+      const send = (rel) => hookOutput(runHook('pre-tool-use.js', input(session, t, path.join(dir, rel))));
+      mkdirs(before);
+      assert.strictEqual(send('galata/deep/f1.js'), null);
+      mkdirs(afterFirst);
+      for (let i = 2; i <= 4; i++) assert.strictEqual(send(`galata/deep/f${i}.js`), null);
+      const reason = send(fifthRel).hookSpecificOutput.permissionDecisionReason;
+      assert.strictEqual(send(fifthRel), null, 'the same Write sent again keeps the file');
+      return reason;
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  };
+
+  test('a folder this turn created is not called existing, at any depth', () => {
+    for (const label of ['deep', 'galata']) {
+      const rel = label === 'deep' ? 'galata/deep/view.js' : 'galata/view.js';
+      const reason = fiveInto(rel, { afterFirst: ['galata/deep'] });
+      assert.match(reason, new RegExp(`It lands in ${label}/, a directory this turn created\\.`));
+      assert.doesNotMatch(reason, /lands in an existing/);
+      assert.match(reason, /if this file is needed, send this Write again to keep it/);
+    }
+  });
+
+  test('a folder that predates the turn keeps the existing-folder wording', () => {
+    const reason = fiveInto('galata/view.js', { before: ['galata'], afterFirst: ['galata/deep'] });
+    assert.match(reason, /It lands in an existing galata\/\./);
+  });
+
   test('existing files are never gated', () => {
     const session = freshSession();
     const t = writeTranscript('turn-uuid-3');
@@ -223,8 +262,6 @@ describe('integration: per-turn budget', () => {
 });
 
 describe('integration: files Git ignores', () => {
-  const fs = require('fs');
-  const { spawnSync } = require('child_process');
   const input = (sessionId, transcript, filePath) => ({
     session_id: sessionId,
     transcript_path: transcript,
