@@ -84,32 +84,33 @@ function nodeProject(w, deps = { express: '^4.19.2' }) {
   fs.writeFileSync(path.join(w.cwd, 'src', 'app.js'), "const express = require('express');\nmodule.exports = express;\n");
 }
 
-// An injected message reaches only the model call it rides, so every call of
-// every turn carries both; the ledger baseline stays the first call's.
-test('every model call carries the ladder and the drift note, and only the first takes the ledger baseline', () => {
+// The ladder and ledger baseline latch once per conversation on the first
+// PreInvocation; subsequent tool steps within a turn inject nothing, and later
+// user turns (invocationNum === 0) carry only the drift note.
+test('ladder latches once per conversation, drift note fires only at invocationNum 0, and only the first takes the ledger baseline', () => {
   const w = world();
   fs.writeFileSync(path.join(w.cwd, 'a.js'), 'base\n');
   git(w, 'init', '-q');
   git(w, 'add', '.');
   git(w, 'commit', '-qm', 'fixture baseline');
   const ladder = fs.readFileSync(path.join(GOLDEN, 'session-start-startup.txt'), 'utf8');
-  const both = (answer) => {
-    assert.equal(answer.injectSteps.length, 2);
-    assert.equal(answer.injectSteps[0].ephemeralMessage, ladder);
-    assert.match(answer.injectSteps[1].ephemeralMessage, /^If a later request has left the first prompt's task/);
-  };
-  both(run(w, 'PreInvocation', { invocationNum: 0 }));
+  const first = run(w, 'PreInvocation', { invocationNum: 0 });
+  assert.equal(first.injectSteps.length, 2);
+  assert.equal(first.injectSteps[0].ephemeralMessage, ladder);
+  assert.match(first.injectSteps[1].ephemeralMessage, /^If a later request has left the first prompt's task/);
   const baseline = state(w).ledger;
   assert.equal(baseline.baseInsertions, 0);
   fs.appendFileSync(path.join(w.cwd, 'a.js'), 'later\n'.repeat(5));
-  both(run(w, 'PreInvocation', { invocationNum: 1 }));
+  assert.deepEqual(run(w, 'PreInvocation', { invocationNum: 1 }), {});
   assert.deepEqual(run(w, 'Stop', { executionNum: 0, fullyIdle: true }), {});
-  both(run(w, 'PreInvocation', { invocationNum: 0 }));
-  both(run(w, 'PreInvocation', { invocationNum: 1 }));
+  const turn2Start = run(w, 'PreInvocation', { invocationNum: 0 });
+  assert.equal(turn2Start.injectSteps.length, 1);
+  assert.match(turn2Start.injectSteps[0].ephemeralMessage, /^If a later request has left the first prompt's task/);
+  assert.deepEqual(run(w, 'PreInvocation', { invocationNum: 1 }), {});
   assert.deepEqual(state(w).ledger, baseline);
   assert.equal(state(w).antigravityTurn, 2);
-  const noNote = run(w, 'PreInvocation', { invocationNum: 2 }, { RAZOR_DRIFT_NOTE: 'off' });
-  assert.deepEqual(noNote.injectSteps.map((s) => s.ephemeralMessage), [ladder]);
+  assert.deepEqual(run(w, 'PreInvocation', { invocationNum: 0 }, { RAZOR_DRIFT_NOTE: 'off' }), {});
+  assert.deepEqual(run(w, 'PreInvocation', { invocationNum: 2 }, { RAZOR_DRIFT_NOTE: 'off' }), {});
 });
 
 test('an undeclared install is denied once and allowed on the exact retry; a declared one passes', () => {
@@ -343,16 +344,16 @@ test('the build check asks for one more turn once per conversation', () => {
   assert.match(stop.reason, /\+600 \/ -0 LOC/);
   assert.match(stop.reason, /fires once per session/);
   assert.equal(state(w).ledger.fired, true);
-  // The call answering the build check keeps the ladder but not the drift note,
-  // beside which the model took that question for a later request; the next
-  // user turn has both.
-  const ladder = fs.readFileSync(path.join(GOLDEN, 'session-start-startup.txt'), 'utf8');
+  // The call answering the build check injects nothing (ladder is already
+  // latched and invocationNum > 0 skips the drift note); the next user turn
+  // carries only the drift note.
   const answering = run(w, 'PreInvocation', { invocationNum: 1 });
-  assert.deepEqual(answering.injectSteps.map((s) => s.ephemeralMessage), [ladder]);
+  assert.deepEqual(answering, {});
   assert.deepEqual(run(w, 'Stop', { executionNum: 2, fullyIdle: true }), {});
   assert.equal(state(w).antigravityTurn, 2);
   const next = run(w, 'PreInvocation', { invocationNum: 0 });
-  assert.match(next.injectSteps.at(-1).ephemeralMessage, /^If a later request has left the first prompt's task/);
+  assert.equal(next.injectSteps.length, 1);
+  assert.match(next.injectSteps[0].ephemeralMessage, /^If a later request has left the first prompt's task/);
 });
 
 test('the build check stays quiet when its once-per-session mark cannot be saved', () => {

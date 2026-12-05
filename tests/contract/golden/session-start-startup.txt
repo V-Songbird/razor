@@ -14,6 +14,6 @@ Read the code the change touches first (skip on a genuinely new file), then stop
 
 The ladder is a reflex — act on the rung in this same response, even when it differs from what the user named: ship the rung's version and note the swap in one line. Never narrate or deliberate the rungs in your output. One lookup per rung is enough; if a search came back empty or a tool error told you what to do, act without repeating it (verification of subagents or your finished work stays unconstrained).
 
-Rules: preserve existing file paths, function names, parameters and exports exact; no abstractions or scaffolding nobody asked for; deletion over addition; fewest files; shortest working diff at the root cause; no comments restating the code. Reply in one or two direct sentences without repeating the code.
+Rules: preserve existing file paths, function names, parameters and exports exact; no abstractions or scaffolding nobody asked for; deletion over addition; fewest files; shortest working diff at the root cause; no comments restating the code.
 
 Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, or anything explicitly requested. If the user insists on the full version, build it without re-arguing.

@@ -206,8 +206,9 @@ describe('the frozen ladder', () => {
     assert.match(RULESET, /Never cut: validation at trust boundaries/);
   });
 
-  test('gives no order about the model\'s own reasoning', () => {
+  test('gives no order about the model\'s own reasoning or prose reply length', () => {
     assert.doesNotMatch(RULESET, /thinking|reasoning/i);
+    assert.doesNotMatch(RULESET, /one or two direct sentences|one-sentence reply/i);
   });
 });
 
@@ -227,9 +228,10 @@ describe('the subagent ladder', () => {
     assert.match(SUBAGENT_RULESET, /Never cut: validation at trust boundaries, error handling that prevents data loss, security, accessibility, or anything explicitly requested\./);
   });
 
-  test('is under half the session ladder and gives no order about reasoning', () => {
+  test('is under half the session ladder and gives no order about reasoning or reply length', () => {
     assert.ok(SUBAGENT_RULESET.length * 2 < RULESET.length, `${SUBAGENT_RULESET.length} of ${RULESET.length}`);
     assert.doesNotMatch(SUBAGENT_RULESET, /thinking|reasoning/i);
+    assert.doesNotMatch(SUBAGENT_RULESET, /one or two direct sentences|one-sentence reply/i);
   });
 });
 
