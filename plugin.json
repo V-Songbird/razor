@@ -1,6 +1,6 @@
 {
   "name": "razor",
-  "version": "1.10.0",
+  "version": "1.11.0",
   "description": "Keep changes simple without bloated code or unnecessary extras: reuses what your project already has, catches unneeded packages and file sprawl before they pile up, and lowers session cost in Claude Code, Codex and Antigravity.",
   "author": {
     "name": "Victor Villegas",
