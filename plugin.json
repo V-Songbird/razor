@@ -1,7 +1,7 @@
 {
   "name": "razor",
   "version": "1.10.0",
-  "description": "Stop over-building before it lands: dependency, import and manifest guards across 6 ecosystems, per-turn file budgets, build checks and unused-package audits for Antigravity.",
+  "description": "Keep changes simple without bloated code or unnecessary extras: reuses what your project already has, catches unneeded packages and file sprawl before they pile up, and lowers session cost in Claude Code, Codex and Antigravity.",
   "author": {
     "name": "Victor Villegas",
     "email": "victor.villegas@tuta.com"
@@ -11,13 +11,13 @@
   "license": "MIT",
   "logo": "assets/icon-on-light.png",
   "keywords": [
+    "minimalism",
+    "simplicity",
     "yagni",
     "token-optimization",
-    "minimalism",
     "over-engineering",
     "hooks",
     "dependency-guard",
-    "lazy",
     "antigravity"
   ]
 }

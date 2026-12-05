@@ -10,7 +10,7 @@ related_files:
 
 # Razor benchmarks
 
-This page holds every measurement Razor publishes, with its method and its limits. The README shows, under [Does it work?](../../README.md#does-it-work), the lead result of the five-setups run and the Claude Opus 5 graphic.
+This page holds every measurement Razor publishes, with its method and its limits. The README shows, under [Does it work?](../../README.md#does-it-work), the lead result and chart of the November 30, 2026 five-setup run.
 
 Each result belongs to the named model and recorded run. Missing measurements stay marked as unmeasured. These are a few hundred sessions against a live model, not a powered experiment. Numbers move between runs, so read the direction, not the decimals.
 
@@ -28,7 +28,7 @@ Each result belongs to the named model and recorded run. Missing measurements st
 
 ## How to read these results
 
-The checklist's wording in the November 30, 2026 Claude Code run is the 1,863-character wording Razor sends today. The Codex run and earlier Claude Opus 5.5 runs used the previous 1,977-character checklist. The Razor revision of the Claude Opus 5 run is not recorded.
+The November 30, 2026 Claude Code run used the 1,863-character checklist, before Razor removed its reply-length sentence to leave prose formatting to Hush, bringing the current checklist to 1,798 characters. The Codex run and earlier Claude Opus 5.5 runs used the previous 1,977-character checklist. The Razor revision of the Claude Opus 5 run is not recorded.
 
 The benchmark harness and the raw records behind these figures are kept outside this repository. They are not distributed with the plugin. [Foundry](https://github.com/V-Songbird/foundry) lists this plugin.
 

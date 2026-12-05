@@ -97,6 +97,8 @@ Each new dependency gets its own reconsideration. A command with several install
 
 The new-file check counts production files only. Tests, fixtures, migrations, docs, config, generated output and images, fonts or media are never charged, so a feature that ships with its tests is not sprawl. The default budget is 4 files per turn, and the check speaks once per turn.
 
+When it speaks, the message tells the assistant whether the target folder already existed or was created earlier in the same turn, and states plainly that sending the same write again keeps the file. That retry and any further new file this turn pass through to the host's normal permissions.
+
 Some files are never counted:
 
 - A file that already exists. Edits and overwrites are not new files.
@@ -136,11 +138,13 @@ Read-only exploration and planning agents skip the checklist. Writing agents and
 
 ## Antigravity
 
-Antigravity has no session, prompt or subagent event. So the checklist and the drift note go with every model call, 2,129 characters per call.
+Antigravity has no session, prompt or subagent event. On the first model call of a conversation, `PreInvocation` latches the checklist (`1,798` characters) and records the build check's starting point once per conversation, instead of repeating the checklist on every tool step.
+
+The scope-drift note (`266` characters) is sent only at the start of each user turn (`invocationNum === 0`), and skipped on turns answering the build check's continuation.
 
 An edit that changes several parts of a package manifest in one call is checked as one edit.
 
-The build check's starting point is taken on the first call of a conversation. When the build check fires, the model answers within the same turn, without the drift note. Subagents there receive no checklist.
+When the build check fires, the model answers within the same turn, without the drift note. Subagents there receive no checklist.
 
 Its hook commands run plain `node`, so Node must be on the `PATH` that Antigravity starts with.
 

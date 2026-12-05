@@ -2,7 +2,7 @@
   <img src="assets/banner-light.png#gh-light-mode-only" alt="Razor" width="900" />
   <img src="assets/banner-dark.png#gh-dark-mode-only" alt="Razor" width="900" />
   <h1>Razor</h1>
-  <p><strong>Before adding code, ask whether the project already has what it needs.</strong></p>
+  <p><strong>Keep changes simple without bloated code or unnecessary extras.</strong></p>
 </div>
 
 <p align="center"><strong>Available on</strong></p>
@@ -18,11 +18,11 @@
 
 ## What does it do?
 
-Razor is an add-on for Claude Code, the AI assistant that writes code for you. It stops over-building before extra packages and files land in your project.
+Razor is an add-on for Claude Code, the AI assistant that writes code for you. It keeps changes simple without bloated code or unnecessary extras.
 
-Prompt checklists ask the assistant to stay minimal, then let uninstalled packages slip in anyway. Razor pairs a seven-rung reuse ladder with pre-write guards across `JS/TS`, `Python`, `Rust`, `Go`, `PHP` and `Ruby`.
+Asking nicely still lets extra packages and files slip in. Razor checks what your project and language already provide, blocks unneeded packages early, and lowers session cost.
 
-Before an install, undeclared import, manifest edit or file burst lands, Razor checks what your language and project already provide.
+It runs automatically in Claude Code, Codex and Antigravity across JavaScript/TypeScript, Python, Rust, Go, PHP and Ruby. Safety checks and explicit requests stay intact.
 
 <p align="center"><img src="assets/mascot.svg" alt="Ember considers additions, learns the Razor checklist and gets to work." width="700"></p>
 
@@ -41,7 +41,7 @@ Before an install, undeclared import, manifest edit or file burst lands, Razor c
 
 ## Install
 
-You need Claude Code 2.1.323 or later. You also need Node.js 22 or later, a free program that runs Razor's helpers, and Git, a free tool that tracks changes to your files.
+You need Claude Code 2.1.323 or later, Node.js 22 or later (runs Razor), and Git (tracks file changes).
 
 1. Open Claude Code.
 2. Type these two lines, one at a time:
