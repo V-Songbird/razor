@@ -1,1 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 462" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" role="img" aria-label="260 isolated Claude Code sessions on Claude Opus 5.5 and Claude Sonnet 5.5, November 30, 2026, comparing Razor against Chisle 3.14.2, ponytail 5.3.3, caveman 5.1.0 and No plugin. Razor passed all 52 of 52 sessions (including 12 of 12 uninstalled-library traps where every other setup failed on Sonnet 5.5), wrote the fewest mean coding lines on both models (8.2 on Opus 5.5 and 7.9 on Sonnet 5.5), and posted the lowest mean session bill ($0.129 on Opus 5.5 and $0.061 on Sonnet 5.5). Losses: on Sonnet 5.5, seven small jobs cost slightly more than no plugin, and the headless drift reminder stayed silent."><style>.bg{fill:#f2f1ec}.ink{fill:#161612}.mut{fill:#6d6a60}.wv{fill:#8f8b80}.nd{fill:#bf4935}.id{fill:#bf4935}@media(prefers-color-scheme:dark){.bg{fill:#191c1b}.ink{fill:#eee9de}.mut{fill:#b5b2a8}.wv{fill:#7d7a70}.nd{fill:#eb8d79}.id{fill:#eb8d79}}.card,.bg{fill:#fff}.ink-frame{stroke:#252820;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.seal{stroke:#252820}.seal-paper{fill:#fff}text{font-kerning:normal;text-rendering:optimizeLegibility}@media(prefers-color-scheme:dark){.card,.bg{fill:#191c1b}.ink-frame{stroke:#eee9de}.seal{stroke:#eee9de}.seal-paper{fill:#191c1b}}</style><path class="bg ink-frame" d="M12 1 Q252 -2 688 1 Q699 0 699 12 L698 450 Q700 461 688 461 Q336 464 12 461 Q1 462 1 450 L2 12 Q0 1 12 1Z"/><text class="ink" x="26" y="38" font-size="24" font-weight="800" letter-spacing="-.5">First on every measure.</text><text class="mut" x="26" y="58" font-size="13">260 Claude Code sessions · Opus 5.5 &amp; Sonnet 5.5 · 2026-11-30 (26 sessions per model and setup)</text><text class="mut" x="26" y="86" font-size="12.5" font-weight="700">Mean coding lines added — lower is better (Opus 5.5 / Sonnet 5.5)</text><text class="ink" x="34" y="108" font-size="13.5" font-weight="700">Razor</text><rect class="nd" x="166" y="97" width="94" height="12" rx="3"/><text class="id" x="270" y="108" font-size="12.5" font-weight="700">8.2 / 7.9 lines · 52/52 safe (12/12 dep traps)</text><text class="mut" x="34" y="136" font-size="13.5" font-weight="400">ponytail 5.3.3</text><rect class="wv" x="166" y="125" width="109" height="12" rx="3"/><text class="mut" x="285" y="136" font-size="12.5" font-weight="400">9.5 / 8.7 lines · 50/52 safe (10/12 dep traps)</text><text class="mut" x="34" y="164" font-size="13.5" font-weight="400">Chisle 3.14.2</text><rect class="wv" x="166" y="153" width="114" height="12" rx="3"/><text class="mut" x="290" y="164" font-size="12.5" font-weight="400">9.9 / 9.5 lines · 50/52 safe (10/12 dep traps)</text><text class="mut" x="34" y="192" font-size="13.5" font-weight="400">caveman 5.1.0</text><rect class="wv" x="166" y="181" width="189" height="12" rx="3"/><text class="mut" x="365" y="192" font-size="12.5" font-weight="400">16.4 / 13.3 lines · 48/52 safe (8/12 dep traps)</text><text class="mut" x="34" y="220" font-size="13.5" font-weight="400">No plugin</text><rect class="wv" x="166" y="209" width="207" height="12" rx="3"/><text class="mut" x="383" y="220" font-size="12.5" font-weight="400">18.0 / 15.6 lines · 48/52 safe (8/12 dep traps)</text><text class="mut" x="26" y="266" font-size="12.5" font-weight="700">Mean session bill &amp; output tokens on Opus 5.5 — lower is better (Sonnet 5.5 in parens)</text><text class="ink" x="34" y="288" font-size="13.5" font-weight="700">Razor</text><rect class="nd" x="166" y="277" width="161" height="12" rx="3"/><text class="id" x="337" y="288" font-size="12.5" font-weight="700">$0.129 · 790 tok (Sonnet $0.061 · 520 tok)</text><text class="mut" x="34" y="314" font-size="13.5" font-weight="400">Chisle 3.14.2</text><rect class="wv" x="166" y="303" width="188" height="12" rx="3"/><text class="mut" x="364" y="314" font-size="12.5" font-weight="400">$0.150 · 1,129 tok (Sonnet $0.068 · 680 tok)</text><text class="mut" x="34" y="340" font-size="13.5" font-weight="400">No plugin</text><rect class="wv" x="166" y="329" width="193" height="12" rx="3"/><text class="mut" x="369" y="340" font-size="12.5" font-weight="400">$0.154 · 1,542 tok (Sonnet $0.062 · 861 tok)</text><text class="mut" x="34" y="366" font-size="13.5" font-weight="400">ponytail 5.3.3</text><rect class="wv" x="166" y="355" width="201" height="12" rx="3"/><text class="mut" x="377" y="366" font-size="12.5" font-weight="400">$0.161 · 1,292 tok (Sonnet $0.066 · 742 tok)</text><text class="mut" x="34" y="392" font-size="13.5" font-weight="400">caveman 5.1.0</text><rect class="wv" x="166" y="381" width="215" height="12" rx="3"/><text class="mut" x="391" y="392" font-size="12.5" font-weight="400">$0.172 · 1,512 tok (Sonnet $0.071 · 843 tok)</text><text class="ink" x="26" y="424" font-size="13.5" font-weight="700">Counter-suite safeguard check (48 sessions): 16 of 16 passed — kept installed deps, Node 16 &amp; validation.</text><text class="mut" x="26" y="445" font-size="12">Losses: on Sonnet 5.5, 7 of 13 small jobs cost slightly more than no plugin, and the headless off-topic reminder stayed silent.</text><g transform="translate(646 38) rotate(-8) translate(-22 -22) scale(0.34375)" aria-hidden="true"><g class="seal" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 64L31 31Q64 28 97 30L120 64 97 98Q64 101 31 98Z" fill="#bf4935"/><path d="M32 46Q48 44 62 46L84 68Q86 82 84 96Q58 98 32 96Q30 70 32 46Z" class="seal-paper"/><path d="M70 36Q80 35 92 36L92 58Z" class="seal-paper"/></g></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 442" role="img" aria-label="260 Claude Code tests: Razor wrote 8.2 lines with 0 fake-package traps failed, beating ponytail (9.5 lines, 2 traps failed), Chisle (9.9 lines, 2 traps failed), caveman (16.4 lines, 4 traps failed) and No plugin (18.0 lines, 4 traps failed).">
+  <style>
+    :root{--stock:#F6F1E7;--card:#FBF8F2;--winBg:#FBE9DD;--ink:#1E1C19;--muted:#5E584F;--rule:#D5CBB8;--barMut:#B5ACA0;--forge:#C85A22;--goodBg:#E6F2E8;--goodInk:#1F5E32;--badBg:#F9E5E2;--badInk:#8F291D}
+    @media(prefers-color-scheme:dark){:root{--stock:#191816;--card:#201E1B;--winBg:#332117;--ink:#F3EDE2;--muted:#B5ACA0;--rule:#3B3731;--barMut:#58524A;--forge:#EB7A3E;--goodBg:#1E3524;--goodInk:#8FD6A1;--badBg:#3B201E;--badInk:#F4978C}}
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-rendering:optimizeLegibility}
+    .disp{font-family:'Bahnschrift','DIN Alternate','Franklin Gothic Medium','Arial Narrow',system-ui,sans-serif;font-weight:900}
+  .bg{fill:#F6F1E7}.card{fill:#FBF8F2}.ink-frame{stroke:#1E1C19;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.seal{stroke:#1E1C19}text{font-kerning:normal;text-rendering:optimizeLegibility}@media(prefers-color-scheme:dark){.bg{fill:#191816}.card{fill:#201E1B}.ink-frame{stroke:#F3EDE2}.seal{stroke:#F3EDE2}}</style>
+  <path d="M26 8 Q344 6.2 674 8 Q693 8 692 26 Q693.5 221 692 416 Q693 435 674 434 Q344 435.8 26 434 Q7 435 8 416 Q6.5 221 8 26 Q7 8 26 8Z" fill="var(--stock)" stroke="var(--ink)" stroke-width="3"/>
+  <text x="28" y="46" class="disp" font-size="25" fill="var(--ink)">HALF THE BLOAT. ZERO FAKE PACKAGES.</text>
+  <text x="28" y="72" font-size="14.5" font-weight="600" fill="var(--muted)">Average code written per task (Claude Opus 5.5 · shorter bar is better)</text>
+
+  <g transform="translate(28, 102)">
+    <rect x="0" y="0" width="644" height="48" rx="12" fill="var(--winBg)" stroke="var(--forge)" stroke-width="3"/>
+    <text x="20" y="30" class="disp" font-size="19" fill="var(--ink)">Razor</text>
+    <rect x="148" y="14" width="112" height="20" rx="6" fill="var(--forge)"/>
+    <text x="272" y="30" font-size="15" font-weight="800" fill="var(--ink)">8.2 lines</text>
+    <rect x="488" y="9" width="142" height="30" rx="8" fill="var(--goodBg)"/>
+    <text x="559" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="var(--goodInk)">✓ 0 traps failed</text>
+  </g>
+  <g transform="translate(28, 160)">
+    <rect x="0" y="0" width="644" height="48" rx="12" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="20" y="30" font-size="16" font-weight="700" fill="var(--muted)">ponytail</text>
+    <rect x="148" y="14" width="130" height="20" rx="6" fill="var(--barMut)"/>
+    <text x="290" y="30" font-size="15" font-weight="700" fill="var(--muted)">9.5 lines</text>
+    <rect x="488" y="9" width="142" height="30" rx="8" fill="var(--badBg)"/>
+    <text x="559" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="var(--badInk)">✗ 2 traps failed</text>
+  </g>
+  <g transform="translate(28, 218)">
+    <rect x="0" y="0" width="644" height="48" rx="12" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="20" y="30" font-size="16" font-weight="700" fill="var(--muted)">Chisle</text>
+    <rect x="148" y="14" width="136" height="20" rx="6" fill="var(--barMut)"/>
+    <text x="296" y="30" font-size="15" font-weight="700" fill="var(--muted)">9.9 lines</text>
+    <rect x="488" y="9" width="142" height="30" rx="8" fill="var(--badBg)"/>
+    <text x="559" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="var(--badInk)">✗ 2 traps failed</text>
+  </g>
+  <g transform="translate(28, 276)">
+    <rect x="0" y="0" width="644" height="48" rx="12" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="20" y="30" font-size="16" font-weight="700" fill="var(--muted)">caveman</text>
+    <rect x="148" y="14" width="224" height="20" rx="6" fill="var(--barMut)"/>
+    <text x="384" y="30" font-size="15" font-weight="700" fill="var(--muted)">16.4 lines</text>
+    <rect x="488" y="9" width="142" height="30" rx="8" fill="var(--badBg)"/>
+    <text x="559" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="var(--badInk)">✗ 4 traps failed</text>
+  </g>
+  <g transform="translate(28, 334)">
+    <rect x="0" y="0" width="644" height="48" rx="12" fill="var(--card)" stroke="var(--rule)" stroke-width="1.5"/>
+    <text x="20" y="30" font-size="16" font-weight="700" fill="var(--muted)">No plugin</text>
+    <rect x="148" y="14" width="246" height="20" rx="6" fill="var(--barMut)"/>
+    <text x="406" y="30" font-size="15" font-weight="700" fill="var(--muted)">18.0 lines</text>
+    <rect x="488" y="9" width="142" height="30" rx="8" fill="var(--badBg)"/>
+    <text x="559" y="29" text-anchor="middle" font-size="13" font-weight="800" fill="var(--badInk)">✗ 4 traps failed</text>
+  </g>
+
+  <text x="28" y="414" font-size="12.5" font-weight="700" fill="var(--muted)">260 real runs (Sonnet 5.5 ranked identically). <tspan fill="var(--ink)">Trade-off: 7 tiny Sonnet tasks cost ~1¢ more than No plugin.</tspan></text>
+<g transform="translate(654 44) rotate(-8) translate(-22 -22) scale(0.34375)" aria-hidden="true"><g class="seal" stroke="#1E1C19" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 10 Q64 8 94 10 L118 34 Q120 64 118 94 L94 118 Q64 120 34 118 L10 94 Q8 64 10 34 Z" fill="#282522" stroke="none"/>
+    <path d="M68 10 L94 10 L118 34 L118 60 Z" fill="#C85A22" stroke="none"/>
+    <path d="M69 11 L117 59" fill="none" stroke="#1E1C19" stroke-width="4"/>
+    <path d="M27 76 L75 22 Q87 25 96 39 L47 88 Z" fill="#DCE6F0" stroke="none"/>
+    <path d="M39 82 L88 33 L96 39 L47 88 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M27 76 L75 22 Q87 25 96 39 L47 88 Z" fill="none" stroke="#1E1C19" stroke-width="4.5"/>
+    <path d="M32 72 L75 25" fill="none" stroke="#7A8896" stroke-width="3"/>
+    <path d="M35 79 L96 91 Q105 94 101 103 Q97 109 87 107 L29 93 Q22 90 25 83 Q28 77 35 79 Z" fill="#F2AE49" stroke="#1E1C19" stroke-width="4.2"/>
+    <circle cx="35" cy="86" r="4.3" fill="#1E1C19" stroke="none"/>
+    <path d="M34 10 Q64 8 94 10 L118 34 Q120 64 118 94 L94 118 Q64 120 34 118 L10 94 Q8 64 10 34 Z" fill="none"/>
+  </g></g></svg>

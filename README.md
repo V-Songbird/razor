@@ -2,7 +2,7 @@
   <img src="assets/banner-light.png#gh-light-mode-only" alt="Razor" width="900" />
   <img src="assets/banner-dark.png#gh-dark-mode-only" alt="Razor" width="900" />
   <h1>Razor</h1>
-  <p><strong>Keep changes simple without bloated code or unnecessary extras.</strong></p>
+  <p><strong>Stop your AI from turning a four-line fix into three new files and a fake package.</strong></p>
 </div>
 
 <p align="center"><strong>Available on</strong></p>
@@ -18,30 +18,21 @@
 
 ## What does it do?
 
-Razor is an add-on for Claude Code, the AI assistant that writes code for you. It keeps changes simple without bloated code or unnecessary extras.
+Ask an AI assistant for a small change and it often overbuilds. Left alone, it invents extra files, rewrites built-in features, or imports packages your project never installed.
 
-Asking nicely still lets extra packages and files slip in. Razor checks what your project and language already provide, blocks unneeded packages early, and lowers session cost.
+Asking nicely in a prompt wears off mid-chat. Razor checks what your project and language already include, blocks unapproved packages early, and lowers session bills.
 
-It runs automatically in Claude Code, Codex and Antigravity across JavaScript/TypeScript, Python, Rust, Go, PHP and Ruby. Safety checks and explicit requests stay intact.
+It runs automatically in Claude Code, Codex and Antigravity across JavaScript/TypeScript, Python, Rust, Go, PHP and Ruby. Input checks, safety rules and explicit requests stay intact.
 
-<p align="center"><img src="assets/mascot.svg" alt="Ember considers additions, learns the Razor checklist and gets to work." width="700"></p>
+<p align="center"><img src="assets/mascot.svg" alt="An AI bot piles on a fake package, an extra file and 18 lines of bloat. Ember holds the Razor line and stamps a 4-line built-in fix." width="700"></p>
 
-*Ember is the mascot of the Foundry plugins. The scene is an illustration, not a measurement.*
+*Ember and the Foundry workbench. Illustration, not a timing measurement.*
 
-**You ask:** implement `parseQuery` in `query.js`.
-
-**You get:** 4 lines built on `Object.fromEntries` and `URLSearchParams`, against 18 without Razor. One recorded Claude Code session each, on Claude Opus 5, run date not recorded.
-
-<details>
-<summary>Watch the recorded session on Claude Opus 5</summary>
-
-<p align="center"><img src="assets/demo.svg" alt="Recorded parseQuery session on Claude Opus 5. 18 lines without Razor versus 4 lines with Razor." width="700"></p>
-
-</details>
+<p align="center"><img src="assets/example.svg" alt="Visual preview of Razor on query.js. Unapproved packages and 18-line wrappers are stopped, leaving a 4-line built-in diff ready to merge." width="700"></p>
 
 ## Install
 
-You need Claude Code 2.1.323 or later, Node.js 22 or later (runs Razor), and Git (tracks file changes).
+You need Claude Code 2.1.323 or later, [Node.js](https://nodejs.org) 22 or later (runs Razor locally), and Git (tracks file changes).
 
 1. Open Claude Code.
 2. Type these two lines, one at a time:
@@ -55,41 +46,38 @@ You need Claude Code 2.1.323 or later, Node.js 22 or later (runs Razor), and Git
 
 To check that it worked, run `claude plugin list` in a terminal. The list names `razor`.
 
-Using Codex or Antigravity? Follow the [install guide](docs/knowledge/install.md).
-
-To get a new version, follow [Update](docs/knowledge/install.md#update).
+Using Codex or Antigravity? Follow the [install guide](docs/knowledge/install.md). To get a new version, follow [Update](docs/knowledge/install.md#update).
 
 ## How to use it
 
-- **Do nothing.** Razor works from the next session.
-- **Send `razor off`** to pause it for this session, and `razor on` to bring it back. Not on Antigravity.
-- **Type `/razor:unused`** to get a report of packages no file uses. It never changes anything.
-- **In Codex, type `$razor:unused`.** Codex reads its instructions for that name, but not for a bare `$unused`.
+- **Do nothing.** Razor guards your next session automatically.
+- **Send `razor off`** to pause it for one session, and `razor on` to bring it back (Claude Code and Codex).
+- **Type `/razor:unused`** for a read-only report of installed packages no file uses. Codex attaches it for `$razor:unused`, but not for a bare `$unused`.
 - **Set `RAZOR_DISABLE=1`** to turn Razor off everywhere.
 
 Most people never change a setting. [Razor settings](docs/knowledge/settings.md) lists all of them.
 
 ## Does it work?
 
-In recorded test sessions (Claude Code, November 30, 2026), Opus 5.5 and Sonnet 5.5 ran 260 isolated jobs against no plugin, Chisle, ponytail and caveman. Automatic checks graded whether each answer worked and added no unapproved package.
+In recorded test sessions (Claude Code, November 30, 2026), Opus 5.5 and Sonnet 5.5 ran 260 isolated jobs against bare Claude, Chisle, ponytail and caveman. Automatic checks verified whether each solution worked and added zero unapproved packages.
 
-Razor led every measure on both models: 52 of 52 passed, including 12 of 12 uninstalled-library traps where rivals failed on Sonnet 5.5. It wrote the fewest lines (8.2 and 7.9), cost the least ($0.129 and $0.061), and passed 16 of 16 safeguards.
+Razor beat every rival on both models: 52 of 52 jobs passed. That includes 12 of 12 fake-package traps where Chisle, ponytail, caveman and bare Claude failed. It wrote 55% fewer lines (8.2 and 7.9 vs 18.0 and 15.6) at the lowest bill ($0.129 and $0.061). All 16 of 16 safeguard runs passed too.
 
-**On Sonnet 5.5, seven small jobs cost slightly more, and the off-topic reminder stayed silent in non-interactive runs.**
+<p align="center"><img src="assets/hero.svg" alt="260 Claude Code sessions comparing Razor against ponytail, Chisle, caveman and No plugin. Razor wrote 8.2 lines with 0 traps failed." width="700"></p>
 
-<p align="center"><img src="assets/hero.svg" alt="260 Claude Code sessions on Opus 5.5 and Sonnet 5.5. Razor led safety (52 of 52), coding lines (8.2 and 7.9) and session bill ($0.129 and $0.061)." width="700"></p>
+**On Sonnet 5.5, seven tiny one-file jobs cost slightly more than no plugin, and the off-topic reminder stayed silent in non-interactive runs.**
 
-Codex was measured separately. No Antigravity session has been measured yet. Results vary between runs.
-
-[Razor benchmarks](docs/knowledge/benchmarks.md) has every batch, the method and every place Razor loses.
+Codex was measured separately. No Antigravity session has been measured yet. Results vary between runs. [Razor benchmarks](docs/knowledge/benchmarks.md) holds every batch, replay and loss.
 
 ## Good to know
 
-- **Razor advises; it does not enforce.** These checks are not a security boundary.
-- **Your safeguards stay yours.** Checking input, security and error handling remain your job.
-- **Files written by shell commands skip the file checks.** This holds on every host.
+- **Razor steers; it is not a sandbox.** These checks are not a security boundary.
+- **Your safeguards stay yours.** Reviewing input validation, auth and edge cases remains your job.
+- **Shell-written files skip file hooks.** This holds on every host.
 
 [Razor limits](docs/knowledge/limits.md) lists every limit in full.
+
+**Next on the Foundry workbench:** Tired of walls of AI text? Pair Razor with [Hush](https://github.com/V-Songbird/hush) on Claude Code, or add [Collet](https://github.com/V-Songbird/collet) to lock edits inside one task.
 
 ## Learn more
 

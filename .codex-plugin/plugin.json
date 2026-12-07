@@ -1,6 +1,6 @@
 {
   "name": "razor",
-  "description": "Keep changes simple without bloated code or unnecessary extras: reuses what your project already has, catches unneeded packages and file sprawl before they pile up, and lowers session cost in Claude Code, Codex and Antigravity.",
+  "description": "Stop your AI from turning a four-line fix into three new files and a fake package: reuses built-in and existing project code, blocks unapproved packages early, and lowers session bills in Claude Code, Codex and Antigravity.",
   "license": "MIT",
   "author": {
     "name": "Victor Villegas",
@@ -23,7 +23,7 @@
   "hooks": "./hooks/codex-hooks.json",
   "interface": {
     "displayName": "Razor",
-    "shortDescription": "Keep changes simple without bloat or extras",
+    "shortDescription": "Stop four-line fixes from turning into bloat and fake packages",
     "longDescription": "Stop simple requests from turning into bloated code or extra packages. Razor reuses what your language and project already provide, catches unneeded packages and file sprawl before they pile up, and helps lower session cost.",
     "developerName": "Victor Villegas",
     "category": "Productivity",
@@ -38,6 +38,6 @@
     "defaultPrompt": [
       "Find unused dependencies in this project."
     ],
-    "brandColor": "#BF4935"
+    "brandColor": "#C85A22"
   }
 }

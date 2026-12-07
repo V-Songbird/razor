@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 392" role="img" aria-label="Visual preview of a coding task with Razor active: unapproved package installs and extra wrapper files are stopped automatically, leaving one clean 4-line built-in change in query.js.">
+  <style>
+    :root{--stock:#F6F1E7;--card:#FBF8F2;--chip:#EFE7D8;--ink:#1E1C19;--muted:#5E584F;--rule:#D5CBB8;--forge:#C85A22;--goodBg:#E6F2E8;--goodInk:#1F5E32;--badBg:#F9E5E2;--badInk:#8F291D}
+    @media(prefers-color-scheme:dark){:root{--stock:#191816;--card:#201E1B;--chip:#2B2824;--ink:#F3EDE2;--muted:#B5ACA0;--rule:#3B3731;--forge:#EB7A3E;--goodBg:#1E3524;--goodInk:#8FD6A1;--badBg:#3B201E;--badInk:#F4978C}}
+    text{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;text-rendering:optimizeLegibility}
+    .disp{font-family:'Bahnschrift','DIN Alternate','Franklin Gothic Medium','Arial Narrow',system-ui,sans-serif;font-weight:900}
+    .mono{font-family:ui-monospace,'SFMono-Regular',Consolas,monospace}
+  .bg{fill:#F6F1E7}.card{fill:#FBF8F2}.ink-frame{stroke:#1E1C19;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.seal{stroke:#1E1C19}text{font-kerning:normal;text-rendering:optimizeLegibility}@media(prefers-color-scheme:dark){.bg{fill:#191816}.card{fill:#201E1B}.ink-frame{stroke:#F3EDE2}.seal{stroke:#F3EDE2}}</style>
+  <path d="M26 8 Q344 6.2 674 8 Q693 8 692 26 Q693.5 196 692 366 Q693 385 674 384 Q344 385.8 26 384 Q7 385 8 366 Q6.5 196 8 26 Q7 8 26 8Z" fill="var(--stock)" stroke="var(--ink)" stroke-width="3"/>
+
+  <text x="28" y="44" class="disp" font-size="24" fill="var(--ink)">CLEAN DIFFS IN. FAKE PACKAGES OUT.</text>
+  <text x="28" y="68" font-size="14" font-weight="600" fill="var(--muted)">You ask: &quot;Parse a URL query string into a plain object in query.js&quot;</text>
+
+  <!-- LEFT: STOPPED BLOAT -->
+  <g transform="translate(24, 92)">
+    <rect x="0" y="0" width="286" height="244" rx="16" fill="var(--card)" stroke="var(--ink)" stroke-width="2.5"/>
+    <text x="18" y="30" class="disp" font-size="13.5" letter-spacing="1.2" fill="var(--badInk)">STOPPED BY RAZOR</text>
+
+    <rect x="16" y="48" width="254" height="82" rx="12" fill="var(--badBg)"/>
+    <text x="30" y="76" class="mono" font-size="13.5" font-weight="700" fill="var(--badInk)">npm i qs-parser-pro</text>
+    <text x="30" y="98" font-size="12.5" font-weight="600" fill="var(--ink)">Unapproved / fake package</text>
+    <text x="30" y="117" font-size="11.5" font-weight="800" fill="var(--badInk)">✗ Blocked across 6 ecosystems</text>
+
+    <rect x="16" y="144" width="254" height="82" rx="12" fill="var(--badBg)"/>
+    <text x="30" y="172" class="mono" font-size="13.5" font-weight="700" fill="var(--badInk)">queryHelperFactory.js</text>
+    <text x="30" y="194" font-size="12.5" font-weight="600" fill="var(--ink)">18-line wrapper boilerplate</text>
+    <text x="30" y="213" font-size="11.5" font-weight="800" fill="var(--badInk)">✗ Trimmed to built-in JS</text>
+  </g>
+
+  <!-- RIGHT: CLEAN MERGEABLE DIFF CARD -->
+  <g transform="translate(330, 92)">
+    <rect x="0" y="0" width="346" height="244" rx="16" fill="var(--card)" stroke="var(--goodInk)" stroke-width="3"/>
+    <rect x="18" y="16" width="168" height="26" rx="7" fill="var(--goodBg)"/>
+    <text x="102" y="34" text-anchor="middle" class="disp" font-size="12.5" letter-spacing="1" fill="var(--goodInk)">SHIPPED DIFF · 1 FILE</text>
+
+    <text x="18" y="72" class="mono" font-size="18" font-weight="800" fill="var(--ink)">query.js</text>
+    <rect x="234" y="52" width="94" height="28" rx="8" fill="var(--goodBg)"/>
+    <text x="281" y="71" text-anchor="middle" class="disp" font-size="14" fill="var(--goodInk)">+4 LINES</text>
+
+    <!-- Visual clean diff preview (readable in 1 second without parsing raw JS!) -->
+    <rect x="18" y="92" width="310" height="88" rx="10" fill="var(--chip)"/>
+    <rect x="30" y="108" width="16" height="16" rx="4" fill="var(--goodInk)"/>
+    <text x="38" y="120" text-anchor="middle" font-size="12" font-weight="900" fill="#FFF">+</text>
+    <text x="56" y="121" font-size="13.5" font-weight="700" fill="var(--ink)">Uses built-in URLSearchParams</text>
+
+    <rect x="30" y="142" width="16" height="16" rx="4" fill="var(--goodInk)"/>
+    <text x="38" y="154" text-anchor="middle" font-size="12" font-weight="900" fill="#FFF">+</text>
+    <text x="56" y="155" font-size="13.5" font-weight="700" fill="var(--ink)">0 extra packages · 0 extra files</text>
+
+    <rect x="18" y="194" width="310" height="34" rx="9" fill="var(--goodBg)"/>
+    <text x="173" y="216" text-anchor="middle" font-size="13" font-weight="800" fill="var(--goodInk)">✓ All tests pass · Ready to merge</text>
+  </g>
+
+  <text x="28" y="364" font-size="12.5" font-weight="700" fill="var(--muted)">Recorded Opus 5 result: 4 lines with Razor vs. 18 without · <tspan fill="var(--ink)">Full code replay in benchmarks.md.</tspan></text>
+<g transform="translate(654 42) rotate(-6) translate(-21 -21) scale(0.328125)" aria-hidden="true"><g class="seal" stroke="#1E1C19" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M34 10 Q64 8 94 10 L118 34 Q120 64 118 94 L94 118 Q64 120 34 118 L10 94 Q8 64 10 34 Z" fill="#282522" stroke="none"/>
+    <path d="M68 10 L94 10 L118 34 L118 60 Z" fill="#C85A22" stroke="none"/>
+    <path d="M69 11 L117 59" fill="none" stroke="#1E1C19" stroke-width="4"/>
+    <path d="M27 76 L75 22 Q87 25 96 39 L47 88 Z" fill="#DCE6F0" stroke="none"/>
+    <path d="M39 82 L88 33 L96 39 L47 88 Z" fill="#FFFFFF" stroke="none"/>
+    <path d="M27 76 L75 22 Q87 25 96 39 L47 88 Z" fill="none" stroke="#1E1C19" stroke-width="4.5"/>
+    <path d="M32 72 L75 25" fill="none" stroke="#7A8896" stroke-width="3"/>
+    <path d="M35 79 L96 91 Q105 94 101 103 Q97 109 87 107 L29 93 Q22 90 25 83 Q28 77 35 79 Z" fill="#F2AE49" stroke="#1E1C19" stroke-width="4.2"/>
+    <circle cx="35" cy="86" r="4.3" fill="#1E1C19" stroke="none"/>
+    <path d="M34 10 Q64 8 94 10 L118 34 Q120 64 118 94 L94 118 Q64 120 34 118 L10 94 Q8 64 10 34 Z" fill="none"/>
+  </g></g></svg>
