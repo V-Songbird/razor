@@ -1,6 +1,6 @@
 {
   "name": "razor",
-  "version": "1.11.0",
+  "version": "1.11.1",
   "description": "Stop your AI from turning a four-line fix into three new files and a fake package: reuses built-in and existing project code, blocks unapproved packages early, and lowers session bills in Claude Code, Codex and Antigravity.",
   "author": {
     "name": "Victor Villegas",

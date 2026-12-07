@@ -18,7 +18,7 @@
     "subagents",
     "dependency-guard"
   ],
-  "version": "1.11.0",
+  "version": "1.11.1",
   "skills": "./skills/",
   "hooks": "./hooks/codex-hooks.json",
   "interface": {
