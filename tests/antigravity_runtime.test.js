@@ -96,8 +96,8 @@ test('ladder latches once per conversation, drift note fires only at invocationN
   const ladder = fs.readFileSync(path.join(GOLDEN, 'session-start-startup.txt'), 'utf8');
   const first = run(w, 'PreInvocation', { invocationNum: 0 });
   assert.equal(first.injectSteps.length, 2);
-  assert.equal(first.injectSteps[0].ephemeralMessage, ladder);
-  assert.match(first.injectSteps[1].ephemeralMessage, /^If a later request has left the first prompt's task/);
+  assert.equal(first.injectSteps[0].systemMessage.systemMessage, ladder);
+  assert.match(first.injectSteps[1].systemMessage.systemMessage, /^If a later request has left the first prompt's task/);
   const baseline = state(w).ledger;
   assert.equal(baseline.baseInsertions, 0);
   fs.appendFileSync(path.join(w.cwd, 'a.js'), 'later\n'.repeat(5));
@@ -105,7 +105,7 @@ test('ladder latches once per conversation, drift note fires only at invocationN
   assert.deepEqual(run(w, 'Stop', { executionNum: 0, fullyIdle: true }), {});
   const turn2Start = run(w, 'PreInvocation', { invocationNum: 0 });
   assert.equal(turn2Start.injectSteps.length, 1);
-  assert.match(turn2Start.injectSteps[0].ephemeralMessage, /^If a later request has left the first prompt's task/);
+  assert.match(turn2Start.injectSteps[0].systemMessage.systemMessage, /^If a later request has left the first prompt's task/);
   assert.deepEqual(run(w, 'PreInvocation', { invocationNum: 1 }), {});
   assert.deepEqual(state(w).ledger, baseline);
   assert.equal(state(w).antigravityTurn, 2);
@@ -321,7 +321,7 @@ test('the new-file budget counts one user turn: a Stop continuation stays in it,
   assert.deepEqual(write(3), { decision: 'allow' });
   assert.equal(state(w).turn.turnKey, '1');
   const next = run(w, 'PreInvocation', { invocationNum: 0 });
-  assert.match(next.injectSteps.at(-1).ephemeralMessage, /^If a later request has left the first prompt's task/);
+  assert.match(next.injectSteps.at(-1).systemMessage.systemMessage, /^If a later request has left the first prompt's task/);
   assert.deepEqual(write(4), { decision: 'allow' });
   assert.equal(write(5).decision, 'deny');
   assert.equal(state(w).turn.turnKey, '2');
@@ -353,7 +353,7 @@ test('the build check asks for one more turn once per conversation', () => {
   assert.equal(state(w).antigravityTurn, 2);
   const next = run(w, 'PreInvocation', { invocationNum: 0 });
   assert.equal(next.injectSteps.length, 1);
-  assert.match(next.injectSteps[0].ephemeralMessage, /^If a later request has left the first prompt's task/);
+  assert.match(next.injectSteps[0].systemMessage.systemMessage, /^If a later request has left the first prompt's task/);
 });
 
 test('the build check stays quiet when its once-per-session mark cannot be saved', () => {

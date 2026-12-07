@@ -163,7 +163,7 @@ function flush(event, { persisted = true } = {}) {
   } else if (event === 'Stop') {
     if (context.length && persisted) answer = { decision: 'continue', reason: context.join('\n\n') };
   } else if (context.length) {
-    answer = { injectSteps: context.map((text) => ({ ephemeralMessage: text })) };
+    answer = { injectSteps: context.map((text) => ({ systemMessage: { systemMessage: text } })) };
   }
   process.stdout.write(JSON.stringify(answer));
 }
