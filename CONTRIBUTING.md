@@ -1,6 +1,6 @@
 # Contributing
 
-Razor is part of the [Foundry marketplace](https://github.com/V-Songbird/foundry) and has a single maintainer. Contributions are welcome as bug reports, suggestions and pull requests.
+Razor is retired and this repository is read-only, so it takes no reports, suggestions or pull requests. The rest of this page is kept as a record of how it was built.
 
 One package serves Claude Code, Codex and Antigravity.
 
