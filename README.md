@@ -1,12 +1,5 @@
 > [!IMPORTANT]
-> **Archived — Superseded by [Foundry 2.0](https://github.com/V-Songbird/foundry).** Standalone Foundry 1.x `razor` has been compiled into **[Foundry 2.0](https://github.com/V-Songbird/foundry)** (`foundry@2.0.0`), a single zero-dependency 3-host plugin and unified CLI. The Foundry 1.x marketplace snapshot is preserved at tag [`archive/marketplace-v1`](https://github.com/V-Songbird/foundry/tree/archive/marketplace-v1), and Claude Desktop UI mod tooling now lives in standalone **[Mod Kit](https://github.com/V-Songbird/mod-kit)**.
->
-> **Upgrade from Foundry 1.x (Claude Code):**
-> ```shell
-> claude plugin uninstall razor@foundry
-> claude plugin marketplace update foundry
-> claude plugin install foundry@foundry
-> ```
+> **Razor is retired.** It gets no updates, fixes or support, and this repository is read-only. The marketplace that installed it is no longer available. You can still [run the last version from a copy](#install).
 
 <div align="center">
   <img src="assets/banner-light.png#gh-light-mode-only" alt="Razor" width="900" />
@@ -42,21 +35,16 @@ It runs automatically in Claude Code, Codex and Antigravity across JavaScript/Ty
 
 ## Install
 
-You need Claude Code 2.1.323 or later, [Node.js](https://nodejs.org) 22 or later (runs Razor locally), and Git (tracks file changes).
+Razor has no marketplace anymore. In Claude Code you can load the last version from a copy, one session at a time. You need Claude Code 2.1.323 or later, Node.js 22 or later, and Git.
 
-1. Open Claude Code.
-2. Type these two lines, one at a time:
+In a terminal, run:
 
-   ```text
-   /plugin marketplace add V-Songbird/foundry
-   /plugin install razor@foundry
-   ```
+```shell
+git clone https://github.com/V-Songbird/razor.git
+claude --plugin-dir ./razor
+```
 
-3. Start a new session.
-
-To check that it worked, run `claude plugin list` in a terminal. The list names `razor`.
-
-Using Codex or Antigravity? Follow the [install guide](docs/knowledge/install.md). To get a new version, follow [Update](docs/knowledge/install.md#update).
+Using Codex or Antigravity, or removing an older install? Follow the [install guide](docs/knowledge/install.md).
 
 ## How to use it
 
@@ -87,13 +75,11 @@ Codex was measured separately. No Antigravity session has been measured yet. Res
 
 [Razor limits](docs/knowledge/limits.md) lists every limit in full.
 
-**Next on the Foundry workbench:** Tired of walls of AI text? Pair Razor with [Hush](https://github.com/V-Songbird/hush) on Claude Code, or add [Collet](https://github.com/V-Songbird/collet) to lock edits inside one task.
-
 ## Learn more
 
 [How Razor works](docs/knowledge/how-it-works.md) · [Install and update](docs/knowledge/install.md) · [Razor settings](docs/knowledge/settings.md) · [Razor limits](docs/knowledge/limits.md) · [Razor benchmarks](docs/knowledge/benchmarks.md)
 
-Release notes are on the [Razor releases page](https://github.com/V-Songbird/razor/releases). Report a bug on [Razor's issue tracker](https://github.com/V-Songbird/razor/issues), a vulnerability as [SECURITY.md](SECURITY.md) says. To change Razor, read [CONTRIBUTING.md](CONTRIBUTING.md). [Foundry](https://github.com/V-Songbird/foundry) lists the whole family.
+Release notes are on the [Razor releases page](https://github.com/V-Songbird/razor/releases).
 
 ## License
 

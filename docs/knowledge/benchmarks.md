@@ -30,7 +30,7 @@ Each result belongs to the named model and recorded run. Missing measurements st
 
 The November 30, 2026 Claude Code run used the 1,863-character checklist, before Razor removed its reply-length sentence to leave prose formatting to Hush, bringing the current checklist to 1,798 characters. The Codex run and earlier Claude Opus 5.5 runs used the previous 1,977-character checklist. The Razor revision of the Claude Opus 5 run is not recorded.
 
-The benchmark harness and the raw records behind these figures are kept outside this repository. They are not distributed with the plugin. [Foundry](https://github.com/V-Songbird/foundry) lists this plugin.
+The benchmark harness and the raw records behind these figures are kept outside this repository. They are not distributed with the plugin. Foundry lists this plugin.
 
 ## Claude Code: five setups, November 30, 2026
 
